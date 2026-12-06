@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://127.0.0.1:1234/api/v1/models
+description: ""
+url: http://127.0.0.1:1234/api/v1/chat
+method: GET
+order: 1000
