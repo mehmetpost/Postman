@@ -1,2 +1,5 @@
 name: Globals
-values: []
+values:
+  - key: active_instance_id
+    value: ''
+    enabled: true

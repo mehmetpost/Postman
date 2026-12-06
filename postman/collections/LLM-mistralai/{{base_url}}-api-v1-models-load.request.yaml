@@ -8,4 +8,8 @@ headers:
 body:
   type: json
   content: '{"model": "qwen/qwen3.5-9b"}'
-order: 5000
+scripts:
+  - type: afterResponse
+    code: ""
+    language: text/javascript
+order: 3438

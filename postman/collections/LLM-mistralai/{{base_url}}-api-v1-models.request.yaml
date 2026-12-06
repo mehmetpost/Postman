@@ -3,4 +3,68 @@ name: "{{base_url}}/api/v1/models"
 description: ""
 url: "{{base_url}}/api/v1/models"
 method: GET
+scripts:
+  - type: afterResponse
+    code: "// Parse the response from LM Studio\r
+
+      const responseData = pm.response.json();\r
+
+      \r
+
+      // Check if models exist in the response\r
+
+      if (responseData && responseData.models) {\r
+
+      \    \r
+
+      \    // Filter models down to only those that have active memory instances\r
+
+      \    const activeModels = responseData.models\r
+
+      \        .filter(model => model.loaded_instances && model.loaded_instances.length > 0)\r
+
+      \        .map(model => {\r
+
+      \            return {\r
+
+      \                modelKey: model.key,\r
+
+      \                displayName: model.display_name,\r
+
+      \                // Extract just the exact IDs needed for the /unload endpoint\r
+
+      \                activeInstanceIds: model.loaded_instances.map(instance => instance.id)\r
+
+      \            };\r
+
+      \        });\r
+
+      \r
+
+      \    // Log the clean results to the Postman Console\r
+
+      \    console.clear();\r
+
+      \    console.log(\"--- ACTIVELY LOADED MODELS IN MEMORY ---\");\r
+
+      \    console.log(activeModels);\r
+
+      \    \r
+
+      \    // Set a global variable with the first running instance ID as a helpful shortcut\r
+
+      \    if (activeModels.length > 0 && activeModels[0].activeInstanceIds.length > 0) {\r
+
+      \        pm.globals.set(\"active_instance_id\", activeModels[0].activeInstanceIds[0]);\r
+
+      \        console.log(`💡 Suggested shortcut variable 'active_instance_id' updated to: ${activeModels[0].activeInstanceIds[0]}`);\r
+
+      \    } else {\r
+
+      \        console.log(\"❌ No models are currently loaded in RAM/VRAM.\");\r
+
+      \    }\r
+
+      }"
+    language: text/javascript
 order: 1000

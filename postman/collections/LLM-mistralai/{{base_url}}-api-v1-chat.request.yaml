@@ -8,4 +8,4 @@ headers:
 body:
   type: json
   content: '{"model":"qwen/qwen3.5-9b","input":"what make 2 plus 2"}'
-order: 3000
+order: 5000
