@@ -1,0 +1,6 @@
+$kind: http-request
+name: "{{base_url}}/api/v1/responses"
+description: ""
+url: "{{base_url}}/api/v1/responses"
+method: POST
+order: 2000

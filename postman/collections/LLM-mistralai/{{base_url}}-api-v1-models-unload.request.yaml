@@ -1,0 +1,15 @@
+$kind: http-request
+name: "{{base_url}}/api/v1/models/unload"
+description: ""
+url: "{{base_url}}/api/v1/models/unload"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"instance_id\": \"qwen/qwen3.5-9b\"\r
+
+    }"
+order: 4000
